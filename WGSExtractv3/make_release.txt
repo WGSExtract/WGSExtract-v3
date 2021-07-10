@@ -1,0 +1,42 @@
+Manual steps to make a release:
+----------------------------------------------------------------------------------------------------------
+(1) Edit dev/program/settings.py for the version and date at the top (__version__)
+(2) Edit dev/make_release.sh for the version and date at the top ()
+(3) Duplicate current release files in OneDrive Pub and Google Drive Release and rename to new release version file name (as set in make_release.sh) (date)
+(4) Prepare to edit below header section of wgsexxtract.github.io page (MD source code)
+(4a) Edit release date and file names for new release
+(5) Get _Install.zip and _full.zip share file URLs from Google Drive and MS OneDrive of duplicated and renamed files. Paste OneDrive below in appropriate place
+(5a) Need to create Bitly shortened link for Google Drive URL's and paste those below
+(6) In dev/Upgrade_UbuntuLinux.sh, edit WGSExtractV3 install section to add new _full.zip file name and constructed URL's
+ (OneDrive in Curl command and Goolge Drive backup in comment above it)
+ 
+Loop until satisfied:
+(7) Start MacOS 11.x BigSure VM, open Terminal to /mnt/c/wgse/dev , and execute bash -x make_release.sh
+(8) Copy .zip files to Google Drive WGSERelease and MS Onedrive Public area. Should be asked to replace existing two files there if everything done correctly. Thus not changing the URL's captured before.
+(9) Capture SHA256 and MD5 hashes from the make_release.sh log and paste into text below as appropriate
+    (can also get from PortableApps Rapid CRC Unicode)
+(10) With captured URL's, 
+(10a) verify the four URL's work and the installers do the install
+(10b) verify md5 and Sha256 hashes are same on downloaded files as captured from uploaded originals
+*** do any regression testing on release now; loop until satisfied. URLs do not change but hashes do. ***
+
+(11) When ready to make the actual release, copy the completed text below over the wgseextract.github.io primary page source code and save. Release is now publicly available.
+
+----------------------------------------------------------------------------------------------------------
+Key wgsextract.github.io page material to edit:
+----------------------------------------------------------------------------------------------------------
+__Current release__ is **Beta v3 (10 Jul 2021)**:
+* **WGS Extract** [Manual (Google Doc)](https://bit.ly/35IziTY)
+* **WGS Extract Installer only**  (26 KB)\
+    [Download from GoogleDrive](https://bit.ly/3hvFsyA) ([MS Onedrive alternate](https://1drv.ms/u/s!AgorjTSMFYpjgQQ2d-5pcycvLRyW?e=RLpR5s))
+* **WGS Extract Full Release** (271 MB)\
+    [Download from GoogleDrive](https://bit.ly/2VmsRF3) ([MS Onedrive alternate](https://1drv.ms/u/s!AgorjTSMFYpjgQX81ThI613oQre_?e=8EzVRF))	
+You do NOT need to download the Full release.  The installer will grab it for you.  It is provided here for licenseing requirements.
+```
+SHA256: 
+90b02ca68f299722922b3dcca4ef8fa20381cec058a5c54d5f5099a4fbfb9ecb *WGSExtract-Betav3_10Jul2021_installer.zip
+0b6602b612e05d7cbf864d20e190a17e1306d6f643f4ee03c0ed26b98257f094 *WGSExtract-Betav3_10Jul2021_Full.zip
+MD5:
+091aa556d1af94a8485b8c7d3d595f67 *WGSExtract-Betav3_10Jul2021_installer.zip
+2df3102f247658c070e205c075bf977f *WGSExtract-Betav3_10Jul2021_Full.zip
+```
